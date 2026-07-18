@@ -1,0 +1,29 @@
+import React from 'react'
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { ToastContainer } from "react-toastify"
+
+import Home from "./pages/Home"
+import Movies from "./pages/Movies"
+import MovieDetails from "./pages/MovieDetails"
+import Favourite from "./pages/Favourite"
+import Error from "./pages/Error"
+
+import Navbar from './components/Navbar'
+
+const App = () => {
+  return (
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='/movies' element={<Movies />} />
+        <Route path='/movie-details' element={<MovieDetails />} />
+        <Route path='/fav' element={<Favourite />} />
+        <Route path='*' element={<Error />} />
+      </Routes>
+      <ToastContainer />
+    </BrowserRouter>
+  )
+}
+
+export default App
