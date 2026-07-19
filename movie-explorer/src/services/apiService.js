@@ -17,7 +17,7 @@ export const fetchTrendingMovies = async () => {
 export const fetchPopularMovies = async (page = 1) => {
     try {
         const res = await Axios.get(`${baseUrl}/movie/popular?api_key=${apiKey}&language=en-US&page=${page}`)
-        console.log(res.data.results)
+        // console.log(res.data.results)
         return res.data.results
     } catch (error) {
         console.log(error, "Error in fetching movies")
