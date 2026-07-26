@@ -71,6 +71,21 @@ const Movies = () => {
                 </div>
             }
 
+            {/* Pagination */}
+            <div className='flex justify-center items-center mt-8 gap-4 '>
+                <button
+                    className={`px-4 py-2 rounded font-medium ${page === 1 ? "bg-gray-300 cursor-not-allowed" : "bg-blue-600 text-white hover:bg-blue-700"} `}
+                    onClick={() => page > 1 && setPage(page - 1)}  >Previous</button>
+
+                <button className='font-semibold'>{page}</button>
+
+                <button
+                    className='px-4 py-2 rounded font-medium bg-blue-600 hover:bg-blue-700 text-white'
+                    onClick={() => setPage(page + 1)}
+                >Next</button>
+            </div>
+
+
         </div>
     )
 }
