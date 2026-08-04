@@ -23,3 +23,16 @@ export const fetchPopularMovies = async (page = 1) => {
         console.log(error, "Error in fetching movies")
     }
 }
+
+
+// Single Movie Details
+export const getMovieDetails = async (id) => {
+    try {
+        let res = await Axios.get(
+            `${baseUrl}/movie/${id}?api_key=${apiKey}&language=en-US`,
+        );
+        return res.data;
+    } catch (error) {
+        console.log(error, "Error in Fetching Movie Details");
+    }
+};

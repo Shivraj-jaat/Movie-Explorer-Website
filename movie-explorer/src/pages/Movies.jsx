@@ -41,15 +41,15 @@ const Movies = () => {
     }
 
     return (
-        <div className='min-h-screen bg-gray-100 p-8'>
-            <h1 className='text-3xl font-bold text-center mb-8'>Popular Movies</h1>
+        <div className='min-h-screen bg-gray-100 p-4 sm:p-8'>
+            <h1 className='text-2xl sm:text-3xl font-bold text-center mb-8'>Popular Movies</h1>
 
-            <div className='max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-4 mb-8 px-4'>
+            <div className='max-w-4xl mx-auto flex flex-col sm:flex-row items-center gap-4 mb-8 px-2 sm:px-4'>
                 <input type="text" placeholder='Search Movie...' className='w-full py-3 border border-gray-300 sm:flex-1 px-5 shadow-md rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition duration-500'
                     value={search}
                     onChange={(e) => setSearch(e.target.value)} />
 
-                <select className='w-full sm:w-48 border border-gray-300 px-5 py-3 rounded-xl shadow-md rounded-xl outline-none focus:ring-2 focus:ring-yellow-500 transition duration-500 '
+                <select className='w-full sm:w-48 border border-gray-300 px-5 py-3 shadow-md rounded-xl outline-none focus:ring-2 focus:ring-yellow-500 transition duration-500 '
                     value={minRating}
                     onChange={(e) => setMinRating(e.target.value)}
                 >
@@ -64,7 +64,7 @@ const Movies = () => {
 
             {filteredMovies.length === 0 ?
                 <p className='text-center text-gray-700 text-lg font-semibold'>No Movies Found 😓</p> :
-                <div className='grid grid-cols-4 gap-6 mx-auto px-4'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mx-auto px-2 sm:px-4'>
                     {filteredMovies.map((movie) => (
                         <MovieCard key={movie.id} movie={movie} />
                     ))}
@@ -72,7 +72,7 @@ const Movies = () => {
             }
 
             {/* Pagination */}
-            <div className='flex justify-center items-center mt-8 gap-4 '>
+            <div className='flex flex-wrap justify-center items-center mt-8 gap-4 '>
                 <button
                     className={`px-4 py-2 rounded font-medium ${page === 1 ? "bg-gray-300 cursor-not-allowed" : "bg-blue-600 text-white hover:bg-blue-700"} `}
                     onClick={() => page > 1 && setPage(page - 1)}  >Previous</button>
